@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>13 Reasons to Smile Today 💎</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        roseQuartz: '#F7CAC9',
+                        roseDeep: '#E8A5A3',
+                        serenity: '#92A8D1',
+                        serenityDeep: '#6B85B8',
+                        cream: '#FFF9F8',
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom 3D Card Flip Animation (Horizontal Flip ke Samping) */
+        .perspective-1000 {
+            perspective: 1200px;
+            -webkit-perspective: 1200px;
+        }
+        .card-container {
+            position: relative;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+            transform-origin: center center;
+        }
+        .card-container.flipped .card-inner {
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            box-sizing: border-box;
+        }
+        .card-front {
+            transform: rotateY(0deg);
+            -webkit-transform: rotateY(0deg);
+            z-index: 2;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+            -webkit-transform: rotateY(180deg);
+            z-index: 1;
+        }
+
+        /* Animated Background Gradient */
+        body {
+            background: linear-gradient(135deg, #FDE8E8 0%, #FFF9F8 40%, #EBF0F8 100%);
+            background-size: 200% 200%;
+            animation: gradientBG 15s ease infinite;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Subtle Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Shimmer effect on unopened cards */
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.25) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(30deg);
+            animation: shimmerAnim 6s infinite;
+            pointer-events: none;
+        }
+        @keyframes shimmerAnim {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            20%, 100% { transform: translateX(100%) rotate(30deg); }
+        }
+
+        /* Canvas Confetti Overlay */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Animasi Popup Lucu */
+        @keyframes modalPop {
+            0% { transform: scale(0.7) translateY(20px); opacity: 0; }
+            60% { transform: scale(1.05) translateY(-4px); opacity: 1; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .animate-modal-pop {
+            animation: modalPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Efek Getar untuk Kartu #13 yang Masih Terkunci */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: gentleShake 0.45s ease-in-out;
+        }
+
+        /* Kursor berkedip untuk efek typewriter */
+        .typewriter-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: #6B85B8;
+            font-weight: bold;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Animasi denyut halus pada segel amplop */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(232, 165, 163, 0.6); }
+            50% { box-shadow: 0 0 0 12px rgba(232, 165, 163, 0); }
+        }
+        .wax-seal-pulse {
+            animation: pulseGlow 2.2s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-700 antialiased selection:bg-roseQuartz selection:text-slate-800 overflow-x-hidden">
+
+    <!-- Canvas for celebratory petals/confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Main Container -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
+        
+        <!-- Header Section -->
+        <header class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-roseQuartz/60 shadow-sm mb-4 animate-float">
+                <span class="text-roseDeep text-sm">✦</span>
+                <span class="text-xs font-semibold tracking-widest uppercase text-slate-500">Rose Quartz & Serenity Edition</span>
+                <span class="text-serenityDeep text-sm">✦</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-slate-800 tracking-tight mb-3">
+                13 Reasons to <span class="bg-gradient-to-r from-roseDeep via-pink-400 to-serenityDeep bg-clip-text text-transparent">Smile Today</span>
+            </h1>
+            
+            <p class="text-sm sm:text-base text-slate-500 leading-relaxed mb-6">
+                Tiga belas pengingat kecil—bukan gombalan berat, melainkan hal-hal tulus yang membuatmu selalu layak dirayakan. Klik setiap kartu untuk membukanya satu per satu.
+            </p>
+
+            <!-- Progress & Controls Bar -->
+            <div class="bg-white/75 backdrop-blur-md border border-white rounded-2xl p-4 shadow-sm max-w-md mx-auto">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
+                    <span class="flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-serenityDeep" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 9l10 13 10-13-10-7zm0 2.6l6.7 4.7-6.7 8.7-6.7-8.7L12 4.6z"/>
+                        </svg>
+                        Kartu Terbuka
+                    </span>
+                    <span id="progress-text" class="text-slate-700 font-bold">0 / 13</span>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-3">
+                    <div id="progress-bar" class="h-full w-0 bg-gradient-to-r from-roseQuartz via-pink-300 to-serenity rounded-full transition-all duration-500 ease-out"></div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center justify-center gap-3 pt-1">
+                    <button id="toggle-sound" class="text-xs font-medium px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 transition flex items-center gap-1.5 border border-slate-200/70">
+                        <span id="sound-icon">🔔</span>
+                        <span id="sound-label">Suara: Aktif</span>
+                    </button>
+                    <button id="open-all-btn" class="text-xs font-medium px-3 py-1.5 rounded-xl bg-gradient-to-r from-roseQuartz/40 to-serenity/40 hover:from-roseQuartz/70 hover:to-serenity/70 text-slate-700 transition border border-white">
+                        Buka Semua
+                    </button>
+                    <button id="reset-btn" class="text-xs font-medium px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-500 transition border border-slate-200/70">
+                        Tutup Ulang
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 13 Cards Grid -->
+        <main id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+            <!-- Cards will be dynamically injected here by JS -->
+        </main>
+
+        <!-- Secret Ending Banner (Appears when all 13 cards are opened) -->
+        <section id="ending-message" class="hidden mt-12 max-w-2xl mx-auto">
+            <div class="bg-white/90 backdrop-blur-lg border-2 border-roseQuartz/50 rounded-3xl p-6 sm:p-8 text-center shadow-xl shadow-serenity/10 transform transition-all duration-700">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-roseQuartz to-serenity flex items-center justify-center text-white text-2xl shadow-md">
+                    💎
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-800 mb-2">
+                    Say the Name!
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-5">
+                    Ke-13 kartu sudah terbuka semua! Terima kasih sudah bertahan dan menjadi versi terbaik dari dirimu hari ini. Ingat, seberat apa pun harinya, kamu tidak pernah berjalan sendirian.
+                </p>
+
+                <!-- Amplop Surat Rahasia -->
+                <div id="secret-envelope-wrapper" class="mt-4 pt-5 border-t border-roseQuartz/30">
+                    <button id="open-letter-btn" onclick="openSecretLetter()" class="group relative inline-flex flex-col items-center gap-2 focus:outline-none">
+                        <div class="w-24 h-16 rounded-2xl bg-gradient-to-br from-[#FFF5F5] to-[#EBF0F8] border-2 border-roseQuartz/70 shadow-md flex items-center justify-center transition-transform duration-300 group-hover:scale-105 relative overflow-hidden">
+                            <!-- Garis Lipatan Amplop -->
+                            <div class="absolute top-0 left-0 w-full h-full border-t-[32px] border-t-roseQuartz/30 border-l-[48px] border-l-transparent border-r-[48px] border-r-transparent"></div>
+                            <!-- Segel Lilin -->
+                            <span class="relative z-10 w-8 h-8 rounded-full bg-gradient-to-br from-roseDeep to-serenityDeep text-white text-xs flex items-center justify-center shadow-sm wax-seal-pulse">
+                                💌
+                            </span>
+                        </div>
+                        <span class="text-xs font-bold tracking-wider uppercase text-serenityDeep group-hover:text-roseDeep transition">
+                            Buka Surat Rahasia Untukmu
+                        </span>
+                    </button>
+
+                    <!-- Isi Surat dengan Efek Typewriter -->
+                    <div id="secret-letter-box" class="hidden mt-5 text-left bg-gradient-to-br from-[#FFF9F8] to-[#F4F7FC] border border-roseQuartz/60 rounded-2xl p-5 sm:p-6 shadow-inner">
+                        <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-200/60">
+                            <span class="font-serif italic text-sm font-bold text-roseDeep">Untuk Kamu yang Berharga,</span>
+                            <span class="text-xs">✨</span>
+                        </div>
+                        <p id="typewriter-text" class="text-sm text-slate-600 leading-relaxed min-h-[100px] whitespace-pre-line typewriter-cursor"></p>
+                        <div id="letter-signature" class="hidden mt-4 pt-3 border-t border-slate-200/60 text-right">
+                            <p class="font-serif italic text-base font-bold text-serenityDeep">
+                                — Selalu mendukungmu, dari jauh maupun dekat 💎
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="font-serif italic text-lg text-serenityDeep font-semibold mt-6">
+                    "Even if the world turns its back on us, we'll be together." — Together (SEVENTEEN)
+                </p>
+            </div>
+        </section>
+
+        <!-- Toast Notifikasi Kecil (Saat klik kartu #13 yang terkunci) -->
+        <div id="lock-toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-800/90 text-white text-xs font-semibold shadow-lg backdrop-blur-sm flex items-center gap-2 transition-all">
+            <span>🔒</span>
+            <span id="lock-toast-text">Buka dulu kartu 01–12 untuk membuka rahasia terakhir!</span>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-14 text-center text-xs text-slate-400">
+            <p class="flex items-center justify-center gap-1.5">
+                Dibuat dengan tulus dalam nuansa
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-roseQuartz"></span>
+                Rose Quartz &
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-serenity"></span>
+                Serenity
+            </p>
+        </footer>
+    </div>
+
+    <!-- Popup Modal Lucu Foto Member -->
+    <div id="photo-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm transition-opacity" onclick="closePhotoModal(event)">
+        <div id="photo-modal-content" class="relative w-full max-w-sm bg-white/95 backdrop-blur-md border-2 border-roseQuartz/70 rounded-3xl p-6 text-center shadow-2xl shadow-serenity/25 animate-modal-pop" onclick="event.stopPropagation()">
+            <!-- Tombol Tutup -->
+            <button onclick="closePhotoModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-slate-100 hover:bg-roseQuartz/40 text-slate-500 hover:text-slate-700 flex items-center justify-center transition text-sm font-bold" aria-label="Tutup popup">
+                ✕
+            </button>
+
+            <!-- Dekorasi Atas -->
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-roseQuartz/35 to-serenity/35 text-[10px] font-bold tracking-widest uppercase text-slate-600 mb-4">
+                <span>💎</span>
+                <span id="modal-tag">SEVENTEEN</span>
+                <span>✨</span>
+            </div>
+
+            <!-- Bingkai Foto Besar -->
+            <div class="relative mx-auto w-44 h-44 mb-4">
+                <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-roseQuartz via-pink-200 to-serenity rotate-3 scale-105 opacity-70"></div>
+                <img id="modal-photo" src="" alt="Member Photo" class="relative w-full h-full object-cover rounded-3xl border-4 border-white shadow-lg" />
+                <span id="modal-icon" class="absolute -bottom-2 -right-2 w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center text-xl border border-roseQuartz/40">🤍</span>
+            </div>
+
+            <!-- Info Member -->
+            <h3 id="modal-member" class="font-serif text-3xl font-bold text-slate-800 leading-tight">S.Coups</h3>
+            <p id="modal-unit" class="text-xs font-medium text-slate-400 mb-3">Hip-Hop Team • Leader</p>
+
+            <!-- Pesan Lucu / Kutipan -->
+            <div class="bg-gradient-to-br from-[#FFF5F5] to-[#F0F4FB] rounded-2xl p-3.5 border border-white shadow-inner mb-4">
+                <p id="modal-quote" class="font-serif italic text-sm text-serenityDeep font-semibold leading-snug"></p>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="flex items-center justify-center">
+                <button onclick="closePhotoModal()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-roseQuartz/60 to-serenity/60 hover:from-roseQuartz hover:to-serenity text-slate-700 text-xs font-bold transition shadow-sm">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Data 13 Alasan untuk Tersenyum Hari Ini
+         * Menghormati angka 13 SEVENTEEN dengan kombinasi 13 member, pujian tulus & nuansa lirik healing.
+         * Tips: Ganti nilai `photo` dengan URL foto member favoritmu jika diinginkan.
+         */
+        const reasonsData = [
+            {
+                number: "01",
+                member: "S.Coups",
+                unit: "Hip-Hop Team • Leader",
+                photo: "https://i.pinimg.com/originals/c7/d6/9d/c7d69d4f131980a89350bdabad05307b.png",
+                tag: "Kepribadianmu",
+                title: "Caramu Mendengarkan",
+                content: "Cara kamu mendengarkan cerita orang lain dengan tulus selalu bikin suasana terasa jauh lebih aman dan hangat.",
+                quote: "Kehadiranmu sendiri sudah cukup jadi rumah.",
+                icon: "🤍",
+                theme: "rose"
+            },
+            {
+                number: "02",
+                member: "Jeonghan",
+                unit: "Vocal Team",
+                photo: "https://i.pinimg.com/originals/43/8f/3e/438f3e3f5eccf1b769ec2ee6f70c4aa0.png",
+                tag: "Kidult (SEVENTEEN)",
+                title: "Tetap Menjadi Diri Sendiri",
+                content: "Tidak apa-apa kalau kadang kamu merasa seperti anak kecil yang bingung di tengah dunia orang dewasa. Menangis atau tertawa lepas, keduanya sama berharganya.",
+                quote: "“It’s okay, your world is precious just the way it is.”",
+                icon: "🌙",
+                theme: "serenity"
+            },
+            {
+                number: "03",
+                member: "Joshua",
+                unit: "Vocal Team",
+                photo: "https://i.pinimg.com/originals/92/8f/2d/928f2dad6e78acaa0374df9db7d11df0.png",
+                tag: "Detail Kecil",
+                title: "Selera Humormu",
+                content: "Tawamu yang spontan dan jokes receh yang tiba-tiba muncul seringkali jadi penyelamat terbaik di hari yang paling melelahkan.",
+                quote: "Dunia sedikit lebih terang setiap kali kamu tertawa.",
+                icon: "✨",
+                theme: "rose"
+            },
+            {
+                number: "04",
+                member: "Jun",
+                unit: "Performance Team",
+                photo: "https://i.pinimg.com/originals/3c/39/97/3c39970e1bd4011c9dd0584295c4638c.png",
+                tag: "Hug (SEVENTEEN)",
+                title: "Hari Ini Sudah Cukup",
+                content: "Kamu tidak harus selalu kuat setiap saat. Kalau hari ini terasa berat, istirahat sebentar bukan berarti kamu kalah—kamu cuma sedang mengisi ulang tenaga.",
+                quote: "“You’ve worked so hard today. Let me give you a warm hug.”",
+                icon: "🫂",
+                theme: "serenity"
+            },
+            {
+                number: "05",
+                member: "Hoshi",
+                unit: "Performance Team • Leader",
+                photo: "https://i.pinimg.com/originals/37/56/cc/3756cc6a2633f2bbcda87bb4686f12e3.png",
+                tag: "Kepribadianmu",
+                title: "Ketulusanmu yang Jarang",
+                content: "Kamu selalu punya cara manis untuk peduli pada hal-hal kecil yang sering dilewatkan orang lain. Itu kualitas yang sangat langka.",
+                quote: "Kebaikan yang kamu tanam selalu menemukan jalan kembali.",
+                icon: "🌷",
+                theme: "rose"
+            },
+            {
+                number: "06",
+                member: "Wonwoo",
+                unit: "Hip-Hop Team",
+                photo: "https://i.pinimg.com/originals/f9/5a/b2/f95ab210779d0b839629aa4e0fdf5a1d.png",
+                tag: "Together (SEVENTEEN)",
+                title: "Melangkah Bersama",
+                content: "Meski jalan di depan kadang terlihat rumit, kamu punya hati yang tangguh untuk melewatinya. Pelan-pelan saja, nggak perlu terburu-buru.",
+                quote: "“Let’s go together, even if the road is rough.”",
+                icon: "🌻",
+                theme: "serenity"
+            },
+            {
+                number: "07",
+                member: "Woozi",
+                unit: "Vocal Team • Leader",
+                photo: "https://i.pinimg.com/originals/e5/c9/b9/e5c9b9a3573915be25a573d067eb4876.png",
+                tag: "Energi Positif",
+                title: "Cara Kamu Menghargai Hal Kecil",
+                content: "Senang melihat bagaimana kamu bisa tersenyum hanya karena kopi yang pas, langit sore yang cantik, atau lagu favorit yang tiba-tiba terputar.",
+                quote: "Hati yang pandai bersyukur selalu punya alasan untuk bahagia.",
+                icon: "☁️",
+                theme: "rose"
+            },
+            {
+                number: "08",
+                member: "The8",
+                unit: "Performance Team",
+                photo: "https://i.pinimg.com/originals/ba/b9/f9/bab9f9ac4be824a971093617f4ec5142.png",
+                tag: "Circles (SEVENTEEN)",
+                title: "Semua Akan Baik-baik Saja",
+                content: "Seperti jarum jam yang terus berputar, musim yang sulit pun pasti akan berganti. Akan selalu ada pagi baru yang lebih ramah menunggumu.",
+                quote: "“It’s going to be okay, like the hands of a clock going in circles.”",
+                icon: "🕰️",
+                theme: "serenity"
+            },
+            {
+                number: "09",
+                member: "Mingyu",
+                unit: "Hip-Hop Team",
+                photo: "https://i.pinimg.com/originals/07/54/6a/07546a9a45f0f3c303401debc26d5537.png",
+                tag: "Apresiasi",
+                title: "Usahamu yang Tak Terlihat",
+                content: "Mungkin tidak semua orang tahu seberapa keras kamu berjuang belakangan ini. Tapi aku melihatnya, dan kamu benar-benar melakukan yang terbaik.",
+                quote: "Bangga sekali melihatmu terus melangkah sejauh ini.",
+                icon: "🏆",
+                theme: "rose"
+            },
+            {
+                number: "10",
+                member: "DK",
+                unit: "Vocal Team",
+                photo: "https://i.pinimg.com/originals/2f/3c/e8/2f3ce84f73bf21777d093c3be02ec0d9.png",
+                tag: "Smile Flower",
+                title: "Senyuman yang Menghangatkan",
+                content: "Jangan pernah meragukan betapa indahnya senyummu. Ia seperti bunga yang mekar tepat waktu—sederhana, tulus, dan menenangkan.",
+                quote: "“Even if we are far apart, let’s keep our smile flower blooming.”",
+                icon: "🌸",
+                theme: "serenity"
+            },
+            {
+                number: "11",
+                member: "Seungkwan",
+                unit: "Vocal Team",
+                photo: "https://i.pinimg.com/originals/3b/11/fb/3b11fbc1cba456535e3eef5647eccbe2.png",
+                tag: "Keunikanmu",
+                title: "Semangatmu Saat Bercerita",
+                content: "Matamu yang berbinar setiap kali menceritakan hal yang kamu sukai adalah salah satu hal paling menyenangkan untuk dilihat di dunia ini.",
+                quote: "Jangan pernah redupkan antusiasmemu, ya.",
+                icon: "💎",
+                theme: "rose"
+            },
+            {
+                number: "12",
+                member: "Vernon",
+                unit: "Hip-Hop Team",
+                photo: "https://i.pinimg.com/originals/1e/66/0a/1e660ad19b5fca58796ac4dbd92f049e.png",
+                tag: "Home (SEVENTEEN)",
+                title: "Selalu Ada Tempat Pulang",
+                content: "Kalau suatu hari dunia terasa terlalu bising, ingat bahwa kamu selalu boleh menepi, menarik napas dalam-dalam, dan merasa aman.",
+                quote: "“You’re my home, the place where I can breathe easily.”",
+                icon: "🏡",
+                theme: "serenity"
+            },
+            {
+                number: "13",
+                member: "Dino",
+                unit: "Performance Team • Maknae",
+                photo: "https://i.pinimg.com/originals/f4/cb/d2/f4cbd274c74249a408c7a14a1e7981a6.png",
+                tag: "Angka Keramat • Finale",
+                title: "Karena Kamu adalah Kamu",
+                content: "Dari sekian banyak kebetulan indah di dunia ini, mengenal dirimu apa adanya adalah salah satu hadiah terbaik. Terima kasih sudah ada dan bertahan sampai hari ini.",
+                quote: "“Say the name, and remember: you are deeply cherished.”",
+                icon: "💖",
+                theme: "special"
+            }
+        ];
+
+        // State
+        let openedCards = new Set();
+        let soundEnabled = true;
+        let hasCelebrated = false;
+
+        // Web Audio API untuk efek suara chime lembut (tanpa file eksternal)
+        let audioCtx = null;
+        function playChime(isSpecial = false) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                const notes = isSpecial ? [523.25, 659.25, 783.99, 1046.50] : [587.33, 880.00]; // C major chord / Soft D-A
+                
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    
+                    gain.gain.setValueAtTime(0, now + idx * 0.08);
+                    gain.gain.linearRampToValueAtTime(0.08, now + idx * 0.08 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.8);
+                    
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.85);
+                });
+            } catch (e) {
+                // Abaikan jika browser membatasi audio
+            }
+        }
+
+        // Render Grid Kartu
+        const gridEl = document.getElementById('cards-grid');
+        function renderCards() {
+            gridEl.innerHTML = '';
+            reasonsData.forEach((item, index) => {
+                const isSpecial = item.theme === 'special';
+                const isRose = item.theme === 'rose';
+
+                // Front card gradient styling
+                const frontBg = isSpecial
+                    ? 'bg-gradient-to-br from-roseQuartz via-pink-200 to-serenity text-slate-800 border-2 border-white shadow-lg shadow-roseQuartz/40'
+                    : isRose
+                        ? 'bg-gradient-to-br from-roseQuartz/90 to-[#FBE4E4] text-slate-700 border border-white/80 shadow-md shadow-roseQuartz/20'
+                        : 'bg-gradient-to-br from-serenity/90 to-[#DCE6F5] text-white border border-white/60 shadow-md shadow-serenity/25';
+
+                // Back card accent styling
+                const backBorder = isSpecial
+                    ? 'border-2 border-roseDeep/60 bg-gradient-to-b from-white to-[#FFF5F5]'
+                    : isRose
+                        ? 'border border-roseQuartz bg-white/95'
+                        : 'border border-serenity/70 bg-white/95';
+
+                const tagColor = isSpecial
+                    ? 'bg-gradient-to-r from-roseQuartz/50 to-serenity/50 text-slate-700'
+                    : isRose
+                        ? 'bg-roseQuartz/35 text-rose-700'
+                        : 'bg-serenity/25 text-serenityDeep';
+
+                const cardWrapper = document.createElement('div');
+                // Tinggi kartu disesuaikan agar muat foto member + teks dengan rapi
+                if (isSpecial) {
+                    cardWrapper.className = 'perspective-1000 h-[23rem] sm:col-span-2 lg:col-span-3 xl:col-span-4 xl:max-w-md xl:mx-auto w-full cursor-pointer card-container';
+                } else {
+                    cardWrapper.className = 'perspective-1000 h-[23rem] w-full cursor-pointer card-container';
+                }
+                cardWrapper.dataset.index = index;
+
+                cardWrapper.innerHTML = `
+                    <div class="card-inner">
+                        <!-- Sisi Depan (Tertutup) -->
+                        <div class="card-front ${frontBg} shimmer p-6 flex flex-col items-center justify-between transition-transform duration-300 hover:scale-[1.02]">
+                            <div class="w-full flex justify-between items-center text-xs font-bold tracking-widest opacity-80">
+                                <span>#${item.number}</span>
+                                <span id="card-badge-${index}">${isSpecial ? '🔒' : '💎'}</span>
+                            </div>
+
+                            <div class="flex flex-col items-center">
+                                <span class="font-serif text-6xl font-bold tracking-tight drop-shadow-sm mb-2">
+                                    ${item.number}
+                                </span>
+                                <span class="text-xs font-medium tracking-wider uppercase opacity-80">
+                                    ${item.member}
+                                </span>
+                            </div>
+
+                            <div class="w-full text-center">
+                                <span id="card-hint-${index}" class="inline-block text-[10px] font-semibold tracking-widest uppercase px-3 py-1 rounded-full bg-white/30 backdrop-blur-sm">
+                                    ${isSpecial ? 'Terkunci • Buka 01–12' : 'Klik untuk membuka'}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Sisi Belakang (Terbuka) -->
+                        <div class="card-back ${backBorder} p-5 flex flex-col justify-between text-left shadow-lg">
+                            <div>
+                                <!-- Top Bar -->
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full ${tagColor} truncate">
+                                        ${item.tag}
+                                    </span>
+                                    <span class="text-sm shrink-0">${item.icon}</span>
+                                </div>
+
+                                <!-- Header Foto Member (Klik untuk popup lucu) -->
+                                <div class="flex items-center gap-3 mb-3 p-2 rounded-2xl bg-slate-50/90 border border-slate-100 shadow-sm">
+                                    <button 
+                                        type="button"
+                                        class="relative group cursor-pointer shrink-0 block focus:outline-none" 
+                                        title="Klik untuk lihat popup ${item.member}"
+                                        onclick="event.stopPropagation(); openPhotoModal(${index})"
+                                    >
+                                        <img 
+                                            id="member-photo-${index}"
+                                            src="${getSavedPhoto(index, item.photo)}" 
+                                            alt="${item.member}"
+                                            onerror="this.onerror=null;this.src='https://placehold.co/160x160/F7CAC9/334155?text=${encodeURIComponent(item.member)}';"
+                                            class="w-14 h-14 rounded-2xl object-cover shadow-sm border-2 border-white transition-transform duration-200 group-hover:scale-105"
+                                        />
+                                        <div class="absolute inset-0 rounded-2xl bg-slate-900/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-sm">
+                                            🔍
+                                        </div>
+                                    </button>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="font-serif text-lg font-bold text-slate-800 leading-none truncate">${item.member}</p>
+                                        <p class="text-[10px] font-medium text-slate-400 mt-1 truncate">${item.unit}</p>
+                                        <p class="text-[9px] text-serenityDeep/80 mt-0.5 font-medium">Klik foto untuk lihat</p>
+                                    </div>
+                                </div>
+
+                                <h3 class="font-serif text-xl font-bold text-slate-800 leading-tight mb-1.5">
+                                    ${item.title}
+                                </h3>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    ${item.content}
+                                </p>
+                            </div>
+
+                            <div class="pt-2 mt-2 border-t border-slate-100">
+                                <p class="font-serif italic text-xs text-serenityDeep font-semibold leading-snug">
+                                    ${item.quote}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                cardWrapper.addEventListener('click', () => toggleCard(cardWrapper, index, isSpecial));
+                gridEl.appendChild(cardWrapper);
+            });
+        }
+
+        // Ambil foto yang tersimpan atau gunakan URL default
+        function getSavedPhoto(index, defaultUrl) {
+            try {
+                const saved = localStorage.getItem(`svt_member_photo_${index}`);
+                return saved || defaultUrl;
+            } catch (e) {
+                return defaultUrl;
+            }
+        }
+
+        // Fungsi Popup Modal Lucu untuk Foto Member
+        function openPhotoModal(index) {
+            const item = reasonsData[index];
+            if (!item) return;
+            const photoSrc = getSavedPhoto(index, item.photo);
+
+            document.getElementById('modal-tag').textContent = `#${item.number} • ${item.tag}`;
+            const modalImg = document.getElementById('modal-photo');
+            modalImg.src = photoSrc;
+            modalImg.onerror = function() {
+                this.onerror = null;
+                this.src = `https://placehold.co/320x320/F7CAC9/334155?text=${encodeURIComponent(item.member)}`;
+            };
+            document.getElementById('modal-icon').textContent = item.icon;
+            document.getElementById('modal-member').textContent = item.member;
+            document.getElementById('modal-unit').textContent = item.unit;
+            document.getElementById('modal-quote').textContent = item.quote;
+
+            const modal = document.getElementById('photo-modal');
+            modal.classList.remove('hidden');
+            const content = document.getElementById('photo-modal-content');
+            content.classList.remove('animate-modal-pop');
+            void content.offsetWidth;
+            content.classList.add('animate-modal-pop');
+
+            playChime(true);
+        }
+
+        function closePhotoModal(event) {
+            if (event && event.target !== event.currentTarget) return;
+            document.getElementById('photo-modal').classList.add('hidden');
+        }
+
+        // Toggle buka/tutup kartu (dengan gembok rahasia di kartu #13)
+        let toastTimeout = null;
+        function showLockToast(msg) {
+            const toast = document.getElementById('lock-toast');
+            const textEl = document.getElementById('lock-toast-text');
+            if (!toast || !textEl) return;
+            textEl.textContent = msg;
+            toast.classList.remove('hidden');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        function isCard13Unlocked() {
+            for (let i = 0; i < 12; i++) {
+                if (!openedCards.has(i)) return false;
+            }
+            return true;
+        }
+
+        function updateCard13LockUI() {
+            const badge = document.getElementById('card-badge-12');
+            const hint = document.getElementById('card-hint-12');
+            if (!badge || !hint) return;
+
+            if (isCard13Unlocked()) {
+                badge.textContent = '🔓';
+                hint.textContent = 'Rahasia Terbuka! Klik Aku';
+                hint.classList.add('bg-white/60', 'text-rose-700');
+            } else {
+                badge.textContent = '🔒';
+                const remaining = 12 - Array.from(openedCards).filter(i => i < 12).length;
+                hint.textContent = `Terkunci • Sisa ${remaining} kartu`;
+                hint.classList.remove('bg-white/60', 'text-rose-700');
+            }
+        }
+
+        function toggleCard(el, index, isSpecial) {
+            // Cek jika ini kartu ke-13 dan kartu 01-12 belum terbuka semua
+            if (isSpecial && !el.classList.contains('flipped') && !isCard13Unlocked()) {
+                el.classList.remove('animate-shake');
+                void el.offsetWidth;
+                el.classList.add('animate-shake');
+                const remaining = 12 - Array.from(openedCards).filter(i => i < 12).length;
+                showLockToast(`Buka ${remaining} kartu lagi untuk memecahkan gembok #13!`);
+                return;
+            }
+
+            const isFlipped = el.classList.toggle('flipped');
+            if (isFlipped) {
+                if (!openedCards.has(index)) {
+                    openedCards.add(index);
+                    playChime(isSpecial);
+                }
+            } else {
+                openedCards.delete(index);
+            }
+            updateCard13LockUI();
+            updateProgress();
+        }
+
+        // Efek Typewriter untuk Surat Rahasia
+        let isLetterTyping = false;
+        const secretMessageContent =
+            "Hai, terima kasih ya sudah meluangkan waktu untuk membuka semua kartu ini satu per satu.\n\n" +
+            "Kalau hari-hari kamu akhir-akhir ini terasa melelahkan, tolong ingat bahwa kamu tidak harus selalu sempurna. Sama seperti pesan-pesan kecil di 13 kartu tadi: kehadiranmu sudah cukup, senyummu itu berharga, dan kamu pantas mendapatkan banyak hal baik di dunia ini.\n\n" +
+            "Kapan pun kamu butuh tempat untuk istirahat atau sekadar cerita hal receh, jangan ragu. Semangat terus untuk hari ini dan hari-hari berikutnya! ✨";
+
+        function openSecretLetter() {
+            const btn = document.getElementById('open-letter-btn');
+            const box = document.getElementById('secret-letter-box');
+            const textEl = document.getElementById('typewriter-text');
+            const sigEl = document.getElementById('letter-signature');
+
+            playChime(true);
+            btn.classList.add('hidden');
+            box.classList.remove('hidden');
+
+            if (isLetterTyping) return;
+            isLetterTyping = true;
+            textEl.textContent = '';
+            sigEl.classList.add('hidden');
+
+            let i = 0;
+            function typeChar() {
+                if (i < secretMessageContent.length) {
+                    textEl.textContent += secretMessageContent.charAt(i);
+                    i++;
+                    setTimeout(typeChar, 28);
+                } else {
+                    textEl.classList.remove('typewriter-cursor');
+                    sigEl.classList.remove('hidden');
+                }
+            }
+            typeChar();
+        }
+
+        // Update progress bar dan cek apakah semua 13 kartu terbuka
+        function updateProgress() {
+            const count = openedCards.size;
+            const total = reasonsData.length;
+            const percentage = (count / total) * 100;
+
+            document.getElementById('progress-text').textContent = `${count} / ${total}`;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+
+            const endingSection = document.getElementById('ending-message');
+            if (count === total) {
+                endingSection.classList.remove('hidden');
+                if (!hasCelebrated) {
+                    hasCelebrated = true;
+                    triggerConfetti();
+                    playChime(true);
+                    setTimeout(() => {
+                        endingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 500);
+                }
+            } else {
+                endingSection.classList.add('hidden');
+            }
+        }
+
+        // Kontrol Tombol
+        document.getElementById('toggle-sound').addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔔' : '🔕';
+            document.getElementById('sound-label').textContent = soundEnabled ? 'Suara: Aktif' : 'Suara: Mati';
+        });
+
+        document.getElementById('open-all-btn').addEventListener('click', () => {
+            const cards = document.querySelectorAll('.card-container');
+            cards.forEach((card, idx) => {
+                setTimeout(() => {
+                    if (!card.classList.contains('flipped')) {
+                        card.classList.add('flipped');
+                        openedCards.add(idx);
+                        updateCard13LockUI();
+                        updateProgress();
+                    }
+                }, idx * 80);
+            });
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            const cards = document.querySelectorAll('.card-container');
+            cards.forEach(card => card.classList.remove('flipped'));
+            openedCards.clear();
+            hasCelebrated = false;
+            isLetterTyping = false;
+            const btn = document.getElementById('open-letter-btn');
+            const box = document.getElementById('secret-letter-box');
+            const textEl = document.getElementById('typewriter-text');
+            if (btn && box && textEl) {
+                btn.classList.remove('hidden');
+                box.classList.add('hidden');
+                textEl.classList.add('typewriter-cursor');
+            }
+            updateCard13LockUI();
+            updateProgress();
+        });
+
+        // Efek Konfeti Rose Quartz & Serenity
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function triggerConfetti() {
+            const colors = ['#F7CAC9', '#92A8D1', '#FFFFFF', '#F2B5D4', '#B8C9E8'];
+            particles = [];
+            for (let i = 0; i < 110; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * -canvas.height * 0.5,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 2.5 + 1.5,
+                    speedX: Math.random() * 2 - 1,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 4 - 2,
+                    opacity: 1
+                });
+            }
+            if (animId) cancelAnimationFrame(animId);
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let active = false;
+
+            particles.forEach(p => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rotation += p.rotationSpeed;
+                if (p.y > canvas.height * 0.85) {
+                    p.opacity -= 0.015;
+                }
+
+                if (p.opacity > 0 && p.y < canvas.height + 20) {
+                    active = true;
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.opacity);
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                }
+            });
+
+            if (active) {
+                animId = requestAnimationFrame(animateConfetti);
+            } else {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            renderCards();
+        };
+    </script>
+</body>
+</html>
